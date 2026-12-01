@@ -1,0 +1,15 @@
+{
+  "contract_version": "1",
+  "status": "rejected",
+  "target_date": "2026-11-30",
+  "source_name": "cse_trade_summary_current",
+  "captured_at": "2026-12-01T03:01:57Z",
+  "source_date_method": "last_traded_time",
+  "raw_payload_hash": "58d038815784bfd86fccdf98665a4f1fe08745fb6bc9d30d91e6b6638e72b6d4",
+  "accepted_path": null,
+  "metadata_path": "data/processed/company_metadata.csv",
+  "validation": {
+    "row_count": 0,
+    "target_date": "2026-11-30"
+  }
+}

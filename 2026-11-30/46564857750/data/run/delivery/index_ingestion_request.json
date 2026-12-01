@@ -1,0 +1,25 @@
+{
+  "trade_date": "2026-11-30",
+  "calendar": {
+    "is_trading_day": true,
+    "source": "CSE circular 07-10-2025"
+  },
+  "values": [
+    {
+      "code": "ASPI",
+      "close": "21116.02"
+    },
+    {
+      "code": "ASTRI",
+      "close": "33369.51"
+    },
+    {
+      "code": "SL20",
+      "close": "5990.29"
+    },
+    {
+      "code": "SL20TRI",
+      "close": "12749.78"
+    }
+  ]
+}
