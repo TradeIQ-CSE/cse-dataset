@@ -1,0 +1,2 @@
+date,symbol,open,high,low,close,volume,turnover,trades,source,source_priority,source_timestamp,raw_payload_hash,validation_status,validation_warnings,source_open,source_high,source_low,source_close,source_ohlc_invalid,ohlc_repaired,ohlc_invalid,rejection_reason
+2026-12-02,CARE.R0000,3.9,3.9,2.0,2.3,577374.0,1276343.9,420.0,cse_trade_summary_current,10,2026-12-02,3be6c3254e0a13a920c9b35e1be35ecb46b315a9e5f7fd8b0a2659a839e1f3ee,candidate,,3.9,3.9,2.0,2.3,False,False,False,symbol missing metadata

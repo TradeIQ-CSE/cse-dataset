@@ -1,0 +1,31 @@
+{
+  "contract_version": "1",
+  "status": "rejected",
+  "target_date": "2026-12-02",
+  "source_name": "cse_trade_summary_current",
+  "captured_at": "2026-12-02T11:12:27Z",
+  "source_date_method": "last_traded_time",
+  "raw_payload_hash": "3be6c3254e0a13a920c9b35e1be35ecb46b315a9e5f7fd8b0a2659a839e1f3ee",
+  "accepted_path": null,
+  "metadata_path": "data/processed/company_metadata.csv",
+  "validation": {
+    "generated_at_utc": "2026-12-02T11:12:29Z",
+    "target_date": "2026-12-02",
+    "row_count": 288,
+    "accepted_rows": 287,
+    "rejected_rows": 1,
+    "symbols": 288,
+    "accepted_symbols": 287,
+    "market_digest": "d790a8f72e4bffcbfe403e8c21c4a9a31cc52ef9071bfb76c5388a603c64e8e3",
+    "duplicate_symbol_date_rows": 0,
+    "source_ohlc_invalid_rows": 20,
+    "ohlc_repaired_rows": 20,
+    "ohlc_invalid_rows": 0,
+    "missing_activity_rate": 0.0,
+    "warnings": [],
+    "failures": [
+      "symbols missing metadata: 1 rows",
+      "rejected OHLCV rows: 1"
+    ]
+  }
+}
