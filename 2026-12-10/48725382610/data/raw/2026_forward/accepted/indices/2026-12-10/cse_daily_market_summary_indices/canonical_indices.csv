@@ -1,0 +1,5 @@
+date,index_name,close,source,source_timestamp,raw_payload_hash
+2026-12-10,ASPI,20871.02,cse_daily_market_summary_indices,2026-12-10,af6687395c2e6724e0733120694a4e754aa62ba87c54fb59fac812475b1ff4c4
+2026-12-10,SL20,6006.96,cse_daily_market_summary_indices,2026-12-10,af6687395c2e6724e0733120694a4e754aa62ba87c54fb59fac812475b1ff4c4
+2026-12-10,SL20TRI,12795.52,cse_daily_market_summary_indices,2026-12-10,af6687395c2e6724e0733120694a4e754aa62ba87c54fb59fac812475b1ff4c4
+2026-12-10,ASTRI,33041.63,cse_daily_market_summary_indices,2026-12-10,af6687395c2e6724e0733120694a4e754aa62ba87c54fb59fac812475b1ff4c4
