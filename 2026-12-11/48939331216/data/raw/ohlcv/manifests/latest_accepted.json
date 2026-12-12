@@ -1,0 +1,9 @@
+{
+  "target_date": "2026-12-11",
+  "source_name": "cse_trade_summary_current",
+  "accepted_rows": 279,
+  "accepted_symbols": 279,
+  "market_digest": "3cdd9e8f186cba331fe098bd481426f6c46d4bfeeec605d832047366c52ec373",
+  "processed_path": "data/processed/daily_ohlcv/2026-12-11_cse_trade_summary_current.parquet",
+  "accepted_path": "data/raw/ohlcv/accepted/2026-12-11/cse_trade_summary_current/canonical_ohlcv.csv"
+}
