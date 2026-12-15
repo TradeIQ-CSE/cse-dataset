@@ -1,0 +1,13 @@
+{
+  "generated_at_utc": "2026-12-15T10:20:01Z",
+  "family": "indices",
+  "target_date": "2026-12-15",
+  "row_count": 4,
+  "accepted_rows": 0,
+  "rejected_rows": 4,
+  "failures": [
+    "source date mismatch: requested 2026-12-15, observed 2026-12-14",
+    "rejected indices rows: 4"
+  ],
+  "warnings": []
+}
