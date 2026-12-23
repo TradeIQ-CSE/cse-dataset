@@ -1,0 +1,17 @@
+{
+  "generated_at_utc": "2026-12-23T19:19:18Z",
+  "target_date": "2026-12-22",
+  "row_count": 283,
+  "accepted_rows": 283,
+  "rejected_rows": 0,
+  "symbols": 283,
+  "accepted_symbols": 283,
+  "market_digest": "718e9f194f4d9def28ac7750f6f04137952f9f0d1f205743d7ff41b42a5940c5",
+  "duplicate_symbol_date_rows": 0,
+  "source_ohlc_invalid_rows": 24,
+  "ohlc_repaired_rows": 24,
+  "ohlc_invalid_rows": 0,
+  "missing_activity_rate": 0.0,
+  "warnings": [],
+  "failures": []
+}
