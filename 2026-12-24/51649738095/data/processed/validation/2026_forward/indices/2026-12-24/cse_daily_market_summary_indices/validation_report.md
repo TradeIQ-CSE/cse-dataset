@@ -1,0 +1,20 @@
+# Forward Family Validation Report
+
+Family: `indices`
+Source: `cse_daily_market_summary_indices`
+Target date: `2026-12-24`
+Generated: `2026-12-24T19:12:44Z`
+
+## Summary
+
+- Rows: 4
+- Accepted: 4
+- Rejected: 0
+
+## Failures
+
+- none
+
+## Warnings
+
+- none
