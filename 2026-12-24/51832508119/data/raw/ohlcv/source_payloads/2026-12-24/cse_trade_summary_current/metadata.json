@@ -1,0 +1,11 @@
+{
+  "requested_date": "2026-12-24",
+  "observed_source_date": "2026-12-24",
+  "fetch_time_utc": "2026-12-25T19:00:38Z",
+  "source_name": "cse_trade_summary_current",
+  "source_url": "https://www.cse.lk/api/tradeSummary",
+  "payload_hash": "4c825e3423a382ca67775bd708018171c625f093df352dd8c23faad6157872b9",
+  "row_count": 291,
+  "validation_status": "accepted",
+  "raw_payload_path": "data/raw/ohlcv/source_payloads/2026-12-24/cse_trade_summary_current/payload.json"
+}
