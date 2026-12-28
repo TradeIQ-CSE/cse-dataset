@@ -1,0 +1,13 @@
+{
+  "requested_date": "2026-12-28",
+  "source_date": "2026-12-28",
+  "report_date": "2026-12-28",
+  "fetch_time_utc": "2026-12-28T22:58:48Z",
+  "family": "indices",
+  "source_name": "cse_daily_market_summary_indices",
+  "source_url": "https://www.cse.lk/api/dailyMarketSummery",
+  "payload_hash": "d9b443cd5c09cd9e6a5f920230c574229e0f0efa3708b3d69fab7cf1eb30cff4",
+  "row_count": 4,
+  "validation_status": "accepted",
+  "raw_payload_path": "data/raw/2026_forward/source_payloads/indices/2026-12-28/cse_daily_market_summary_indices/d9b443cd5c09cd9e6a5f920230c574229e0f0efa3708b3d69fab7cf1eb30cff4.json"
+}
