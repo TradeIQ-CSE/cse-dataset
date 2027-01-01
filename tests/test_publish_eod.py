@@ -1,7 +1,7 @@
 import json
 import tempfile
 import unittest
-from datetime import datetime
+from datetime import date, datetime, timedelta
 from pathlib import Path
 from unittest.mock import patch
 
@@ -334,10 +334,27 @@ class CommittedCalendarTests(unittest.TestCase):
                     ROOT / "config/trading_calendar.csv", now=datetime.fromisoformat(stamp)
                 ), expected)
 
+    def test_latest_closed_session_handles_2026_to_2027_rollover(self):
+        for stamp, expected in [
+            ("2027-01-01T01:34:26+05:30", "2026-12-31"),
+            ("2027-01-01T18:00:00+05:30", "2026-12-31"),
+            ("2027-01-04T14:29:00+05:30", "2026-12-31"),
+            ("2027-01-04T14:30:00+05:30", "2027-01-04"),
+            ("2027-01-15T18:00:00+05:30", "2027-01-14"),
+        ]:
+            with self.subTest(stamp=stamp):
+                self.assertEqual(
+                    latest_closed_trade_date(
+                        ROOT / "config/trading_calendar.csv",
+                        now=datetime.fromisoformat(stamp),
+                    ),
+                    expected,
+                )
+
     def test_expired_calendar_is_not_used_to_publish_old_data(self):
         with self.assertRaisesRegex(DeliveryError, "calendar does not cover"):
             latest_closed_trade_date(ROOT / "config/trading_calendar.csv",
-                                     now=datetime.fromisoformat("2027-01-04T18:00:00+05:30"))
+                                     now=datetime.fromisoformat("2028-01-03T18:00:00+05:30"))
 
     # The calendar daily_update.yml delivers with, read the way delivery reads it.
     def test_2026_calendar_closes_cse_holidays(self):
@@ -348,6 +365,61 @@ class CommittedCalendarTests(unittest.TestCase):
         )
         with self.assertRaisesRegex(DeliveryError, "non-trading"):
             load_calendar_entry(calendar, "2026-08-26")
+
+    def test_2027_calendar_covers_all_weekdays_and_closes_cse_holidays(self):
+        calendar_path = ROOT / "config/trading_calendar.csv"
+        holidays_2027 = [
+            "2027-01-01",
+            "2027-01-15",
+            "2027-01-22",
+            "2027-02-04",
+            "2027-03-10",
+            "2027-03-22",
+            "2027-03-26",
+            "2027-04-13",
+            "2027-04-14",
+            "2027-04-20",
+            "2027-05-17",
+            "2027-05-19",
+            "2027-05-20",
+            "2027-06-18",
+            "2027-08-16",
+            "2027-09-15",
+            "2027-10-15",
+            "2027-10-28",
+            "2027-12-13",
+        ]
+        entry = load_calendar_entry(calendar_path, "2027-01-04")
+        self.assertEqual(entry["source"], "CSE Holiday Calendar 2027 (cse.lk)")
+        self.assertEqual(entry["verified_at"], "2027-01-01T00:00:00Z")
+
+        for holiday in holidays_2027:
+            with self.subTest(holiday=holiday):
+                with self.assertRaisesRegex(DeliveryError, "non-trading"):
+                    load_calendar_entry(calendar_path, holiday)
+
+        df = pd.read_csv(calendar_path, dtype=str).fillna("")
+        dates_all = df["date"].tolist()
+        self.assertEqual(dates_all, sorted(dates_all))
+        self.assertEqual(len(dates_all), len(set(dates_all)))
+
+        rows_2027 = df.loc[df["date"].str.startswith("2027-")]
+        dates_2027 = rows_2027["date"].tolist()
+        expected_weekdays = [
+            (date(2027, 1, 1) + timedelta(days=offset)).isoformat()
+            for offset in range(365)
+            if (date(2027, 1, 1) + timedelta(days=offset)).weekday() < 5
+        ]
+        self.assertEqual(len(dates_2027), 261)
+        self.assertEqual(len(dates_2027), len(set(dates_2027)))
+        self.assertTrue(all(date.fromisoformat(d).weekday() < 5 for d in dates_2027))
+        self.assertEqual(dates_2027, expected_weekdays)
+
+        trading_2027 = rows_2027.loc[rows_2027["is_trading_day"] == "true", "date"].tolist()
+        closed_2027 = rows_2027.loc[rows_2027["is_trading_day"] == "false", "date"].tolist()
+        self.assertEqual(len(trading_2027), 242)
+        self.assertEqual(len(closed_2027), 19)
+        self.assertEqual(closed_2027, holidays_2027)
 
 
 if __name__ == "__main__":
