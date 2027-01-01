@@ -50,9 +50,11 @@ date,is_trading_day,source,verified_at
 The production calendar must be reviewed and source-attributed. A weekday-only
 generated calendar is not acceptable because it misses exchange holidays.
 
-`config/trading_calendar.csv` is that calendar: every 2026 weekday, with the
-holidays from CSE circular 07-10-2025 marked closed. Add each year's weekdays
-once CSE publishes its holiday circular.
+`config/trading_calendar.csv` is that calendar: every 2026 weekday (`CSE circular 07-10-2025`)
+and 2027 weekday (`CSE Holiday Calendar 2027 (cse.lk)`), with official CSE
+holidays marked closed. Add the following year's weekdays once CSE publishes its
+holiday calendar and before year-end, so delayed Dec 31 runs starting after
+midnight do not fail on Jan 1.
 
 ## Local delivery
 
